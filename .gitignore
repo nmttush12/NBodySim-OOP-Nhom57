@@ -1,0 +1,16 @@
+# .NET / Visual Studio / Rider / VS Code
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.cache
+TestResults/
+outputs/
+*.log
+*.pdb
+*.nupkg
+*.snupkg
+node_modules/
