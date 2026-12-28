@@ -1,0 +1,85 @@
+<Window x:Class="NBodySim.UI.EditBodyDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Body Inspector — Chỉnh sửa &amp; Xóa Thiên thể"
+        Width="470" Height="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#0B0917" Foreground="#EDE9FE">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="CHỌN THIÊN THỂ ĐANG MÔ PHỎNG" FontSize="12" FontWeight="Bold" Foreground="#C4B5FD" Margin="0,0,0,6"/>
+            <ComboBox x:Name="CmbBody" DisplayMemberPath="Name" SelectionChanged="CmbBody_SelectionChanged" Padding="6,5" Margin="0,0,0,8"/>
+            <TextBlock Text="Thử nghiệm nhanh trên thiên thể đang chọn:" FontSize="11" Foreground="#A69DC4" Margin="0,0,0,4"/>
+            <WrapPanel>
+                <Button Content="Khối lượng ×2" Style="{StaticResource FocusChip}" Click="BtnMassDouble_Click"/>
+                <Button Content="Khối lượng ×0.5" Style="{StaticResource FocusChip}" Click="BtnMassHalf_Click"/>
+                <Button Content="Vận tốc ×0.7 (Elip)" Style="{StaticResource FocusChip}" Click="BtnVelSlow_Click"/>
+                <Button Content="Vận tốc ×1.35 (Thoát)" Style="{StaticResource FocusChip}" Click="BtnVelFast_Click"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Height="1" Background="#2B2250" Margin="0,0,0,10"/>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                <TextBlock Text="Khối lượng m (M☉)" FontSize="11" Foreground="#A69DC4" Margin="0,0,0,2"/>
+                <TextBox x:Name="TxtMass" Style="{StaticResource ParamInput}"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" Text="Vị trí (X, Y, Z) [AU]" FontSize="11" Foreground="#A78BFA" FontWeight="SemiBold" Margin="0,2,0,4"/>
+            <Grid Grid.Row="2" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtPosX" Grid.Column="0" Style="{StaticResource ParamInput}"/>
+                <TextBox x:Name="TxtPosY" Grid.Column="2" Style="{StaticResource ParamInput}"/>
+                <TextBox x:Name="TxtPosZ" Grid.Column="4" Style="{StaticResource ParamInput}"/>
+            </Grid>
+
+            <TextBlock Grid.Row="3" Text="Vận tốc (Vx, Vy, Vz) [AU/yr]" FontSize="11" Foreground="#A78BFA" FontWeight="SemiBold" Margin="0,2,0,4"/>
+            <Grid Grid.Row="4" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtVelX" Grid.Column="0" Style="{StaticResource ParamInput}"/>
+                <TextBox x:Name="TxtVelY" Grid.Column="2" Style="{StaticResource ParamInput}"/>
+                <TextBox x:Name="TxtVelZ" Grid.Column="4" Style="{StaticResource ParamInput}"/>
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Row="3">
+            <TextBlock x:Name="TxtStatus" Text="" Foreground="#86EFAC" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <DockPanel LastChildFill="False">
+                <Button Content="🗑 Xóa thiên thể" DockPanel.Dock="Left" Style="{StaticResource ToolBtn}" Background="#7F1D1D" BorderBrush="#EF4444" Click="BtnDelete_Click"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="Đóng" Style="{StaticResource ToolBtn}" Click="BtnClose_Click"/>
+                    <Button Content="✓ Cập nhật" Style="{StaticResource ToolBtn}" Background="#6D28D9" BorderBrush="#A78BFA" Margin="0" Click="BtnApply_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>
