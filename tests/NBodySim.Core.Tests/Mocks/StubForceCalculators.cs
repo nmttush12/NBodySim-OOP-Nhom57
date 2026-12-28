@@ -82,3 +82,71 @@ public sealed class SpySimulationObserver : ISimulationObserver
         LastFault = exception;
     }
 }
+
+/// <summary>
+/// Stub bộ tích phân IIntegrator (phân hệ TV1) để kiểm thử cô lập Barnes-Hut, DirectSum và CsvExporter (TV2).
+/// </summary>
+public sealed class StubRecordingIntegrator : IIntegrator
+{
+    public string Id => "StubIntegrator";
+    public string Name => "Stub Recording Integrator";
+    public int ConvergenceOrderP => 1;
+    public IForceCalculator ForceCalculator { get; }
+
+    public int StepCalls { get; private set; }
+    public int ResetCalls { get; private set; }
+    public Vector3D[]? LastAccelerations { get; private set; }
+
+    public StubRecordingIntegrator(IForceCalculator forceCalculator)
+    {
+        ForceCalculator = forceCalculator ?? throw new ArgumentNullException(nameof(forceCalculator));
+    }
+
+    public void Step(SimulationModel model, double dt)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+        LastAccelerations = ForceCalculator.ComputeAccelerations(
+            model.Bodies,
+            model.Config.SofteningEps,
+            model.Config.GravityG);
+        StepCalls++;
+        model.AdvanceTime(dt);
+    }
+
+    public void ResetInternalState()
+    {
+        ResetCalls++;
+    }
+}
+
+/// <summary>
+/// Stub bộ sinh số ngẫu nhiên IRng tất định theo dãy mẫu để kiểm thử PlummerClusterGenerator không phụ thuộc RNG thật.
+/// </summary>
+public sealed class StubSequenceRng : IRng
+{
+    private static readonly double[] DefaultSequence =
+        [0.23, 0.71, 0.41, 0.87, 0.13, 0.59, 0.37, 0.83, 0.29, 0.67];
+
+    private int _index;
+
+    public int Seed { get; }
+    public int NextDoubleCalls { get; private set; }
+
+    public StubSequenceRng(int seed = 42)
+    {
+        Seed = seed;
+    }
+
+    public double NextDouble()
+    {
+        double value = DefaultSequence[_index % DefaultSequence.Length];
+        _index++;
+        NextDoubleCalls++;
+        return value;
+    }
+
+    public double NextDouble(double minInclusive, double maxExclusive)
+    {
+        return minInclusive + (maxExclusive - minInclusive) * NextDouble();
+    }
+}

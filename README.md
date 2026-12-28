@@ -17,7 +17,7 @@ NBodySim_Nhom57_v2026/
 │   ├── NBodySim.IO/          # Đọc/ghi JSON Config & Presets, Plummer Seed, Xuất CSV
 │   └── NBodySim.UI/          # WPF Workbench + Services (PlotManager, WebView3DBridge) + 3D Three.js offline
 ├── tests/
-│   └── NBodySim.Core.Tests/  # 50 Automated xUnit Test Cases (Headless)
+│   └── NBodySim.Core.Tests/  # 53 Automated xUnit Test Cases (Headless)
 └── data/
     ├── config.json
     └── presets/              # 6 kịch bản Preset chuẩn nạp 1-click (+ lưu preset tùy chỉnh)
@@ -39,7 +39,7 @@ NBodySim_Nhom57_v2026/
    dotnet build NBodySim.sln -c Release
    ```
 
-2. **Chạy toàn bộ 50 Unit & Scientific Verification Test Cases (Headless):**
+2. **Chạy toàn bộ 53 Unit & Scientific Verification Test Cases (Headless):**
    ```powershell
    dotnet test NBodySim.sln -c Release --verbosity normal
    ```

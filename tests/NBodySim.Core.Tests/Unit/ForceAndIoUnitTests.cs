@@ -5,6 +5,7 @@ using NBodySim.Core.Integrators;
 using NBodySim.Core.Interfaces;
 using NBodySim.Core.Patterns;
 using NBodySim.Core.Runner;
+using NBodySim.Core.Tests.Mocks;
 using NBodySim.IO;
 
 namespace NBodySim.Core.Tests.Unit;
@@ -344,5 +345,82 @@ public sealed class ForceAndIoUnitTests
         Assert.True(model.RemoveBody("p2"));
         Assert.Equal(2, model.Bodies.Count);
         Assert.Throws<Exceptions.OutOfDomainParameterException>(() => model.RemoveBody("p1"));
+    }
+
+    [Fact]
+    public void BarnesHutForce_IsolatedWithStubIntegrator_ComputesBalancedAccelerationsViaContract()
+    {
+        // Arrange: kiểm thử cô lập Barnes-Hut (TV2) qua StubRecordingIntegrator (Mock hợp đồng IIntegrator của TV1)
+        var b1 = new Star("s1", "StarA", new Mass(2.0), new Vector3D(-1.0, 0.5, 0.0), Vector3D.Zero);
+        var b2 = new Planet("p1", "PlanetB", new Mass(0.5), new Vector3D(2.0, -1.0, 0.5), Vector3D.Zero);
+        var cfg = new SimulationConfig { SofteningEps = 0.01, StepSizeDt = 0.01 };
+        var model = new SimulationModel(new CelestialBody[] { b1, b2 }, cfg);
+        var stubIntegrator = new StubRecordingIntegrator(new BarnesHutForceCalculator(0.0));
+        var runner = new SimulationRunner(model, stubIntegrator);
+
+        // Act
+        runner.StepOnce();
+
+        // Assert
+        Assert.Equal(1, stubIntegrator.StepCalls);
+        Assert.NotNull(stubIntegrator.LastAccelerations);
+        Assert.Equal(2, stubIntegrator.LastAccelerations!.Length);
+        Assert.True(stubIntegrator.LastAccelerations[0].IsFinite());
+        Assert.True(stubIntegrator.LastAccelerations[1].IsFinite());
+
+        Vector3D netForce = b1.Mass.SolarMasses * stubIntegrator.LastAccelerations[0]
+                          + b2.Mass.SolarMasses * stubIntegrator.LastAccelerations[1];
+        Assert.InRange(netForce.Norm(), 0.0, 1e-10);
+    }
+
+    [Fact]
+    public void CsvExporter_IsolatedWithStubIntegratorAndSpy_CapturesStepsAndResetsCleanly()
+    {
+        // Arrange: kiểm thử cô lập CsvExporter (TV2) qua Stub IIntegrator (TV1) và SpySimulationObserver
+        var s = new Star("s", "Sun", new Mass(1.0), Vector3D.Zero, Vector3D.Zero);
+        var p = new Planet("p", "Earth", new Mass(3e-6), new Vector3D(1.0, 0.0, 0.0), new Vector3D(0.0, 6.283, 0.0));
+        var model = new SimulationModel(new CelestialBody[] { s, p }, new SimulationConfig { StepSizeDt = 0.01 });
+        var stubIntegrator = new StubRecordingIntegrator(new DirectSumForceCalculator());
+        var runner = new SimulationRunner(model, stubIntegrator);
+        var exporter = new CsvExporter();
+        var spy = new SpySimulationObserver();
+
+        exporter.CaptureInitial(model);
+        runner.Subscribe(exporter);
+        runner.Subscribe(spy);
+
+        // Act
+        runner.StepOnce();
+        runner.StepOnce();
+        runner.StepOnce();
+
+        // Assert trước khi reset
+        Assert.Equal(4, exporter.RowCount); // t=0 + 3 steps
+        Assert.Equal(3, spy.StepCompletedCount);
+
+        // Act & Assert sau khi reset
+        runner.Reset();
+        Assert.Equal(1, exporter.RowCount);
+        Assert.Equal(1, spy.ResetCount);
+        Assert.Equal(1, stubIntegrator.ResetCalls);
+    }
+
+    [Fact]
+    public void PlummerClusterGenerator_WithStubRng_InvokesRngContractAndCentersMomentum()
+    {
+        // Arrange: tiêm StubSequenceRng vào PlummerClusterGenerator để xác minh hợp đồng IRng và cân bằng tâm động lượng
+        var stubRng = new StubSequenceRng(seed: 12345);
+        var cfg = new SimulationConfig { RandomSeed = 12345, SofteningEps = 0.01 };
+
+        // Act
+        var model = PlummerClusterGenerator.GenerateCluster(12, cfg, stubRng);
+
+        // Assert
+        Assert.Equal(12, model.Bodies.Count);
+        Assert.True(stubRng.NextDoubleCalls > 0);
+        Vector3D totalMom = Vector3D.Zero;
+        foreach (var body in model.Bodies)
+            totalMom += body.LinearMomentum();
+        Assert.InRange(totalMom.Norm(), 0.0, 1e-10);
     }
 }

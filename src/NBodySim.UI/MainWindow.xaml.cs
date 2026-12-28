@@ -416,8 +416,14 @@ public partial class MainWindow : Window, ISimulationObserver
                 {
                     await _runner.RunAsync(_config.MaxSteps, () => _stepDelayMs, () => _stepsPerBatch, ct);
                 }
-                catch (OperationCanceledException) { }
-                catch (NBodySimulationException) { }
+                catch (OperationCanceledException)
+                {
+                    _ = Dispatcher.BeginInvoke(() => SetOkAlert("⏸ Đã tạm dừng mô phỏng an toàn."));
+                }
+                catch (NBodySimulationException ex)
+                {
+                    _ = Dispatcher.BeginInvoke(() => ShowErrorAlert($"[{ex.ErrorCode}] {ex.Message}"));
+                }
                 catch (Exception ex)
                 {
                     _ = Dispatcher.BeginInvoke(() => ShowErrorAlert($"Lỗi luồng mô phỏng: {ex.Message}"));
