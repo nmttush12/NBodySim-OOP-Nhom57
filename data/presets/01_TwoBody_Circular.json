@@ -1,0 +1,41 @@
+{
+  "displayName": "[01] 2-Vật thể Quỹ đạo Tròn (Giải tích)",
+  "category": "Nghiệm giải tích chuẩn",
+  "description": "Bài toán 2-vật thể e=0, a=1 AU, chu kỳ T=1.0 yr, đối chứng nghiệm giải tích chính xác.",
+  "defaultConfig": {
+    "integratorId": "VelocityVerlet",
+    "forceCalcId": "DirectSum",
+    "stepSizeDt": 0.001,
+    "softeningEps": 0.0,
+    "barnesHutTheta": 0.0,
+    "gravityG": 39.47841760435743,
+    "maxSteps": 5000,
+    "randomSeed": 20260409
+  },
+  "bodies": [
+    {
+      "id": "sun",
+      "name": "Mặt Trời",
+      "kind": "Star",
+      "mass": 1.0,
+      "position": [-9.99999e-7, 0.0, 0.0],
+      "velocity": [0.0, -6.2831821655, 0.0],
+      "luminositySolar": 1.0,
+      "colorHex": "#FDB813",
+      "visualRadius": 0.28
+    },
+    {
+      "id": "earth_ref",
+      "name": "Hành tinh Chuẩn",
+      "kind": "Planet",
+      "mass": 1e-6,
+      "position": [0.999999, 0.0, 0.0],
+      "velocity": [0.0, 6.2831821655, 0.0],
+      "radiusAu": 4.2635e-5,
+      "hasRings": false,
+      "textureKey": "earth",
+      "colorHex": "#38BDF8",
+      "visualRadius": 0.1
+    }
+  ]
+}

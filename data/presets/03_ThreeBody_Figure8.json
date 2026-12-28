@@ -1,0 +1,56 @@
+{
+  "displayName": "[03] Quỹ đạo Số 8 — 3-Vật thể (Figure-8)",
+  "category": "Đối chuẩn tài liệu",
+  "description": "Quỹ đạo tuần hoàn số 8 Chenciner-Montgomery (2000), G=1, m=1, T ≈ 6.3259.",
+  "defaultConfig": {
+    "integratorId": "VelocityVerlet",
+    "forceCalcId": "DirectSum",
+    "stepSizeDt": 0.002,
+    "softeningEps": 0.0,
+    "barnesHutTheta": 0.0,
+    "gravityG": 1.0,
+    "maxSteps": 6326,
+    "randomSeed": 20260409
+  },
+  "bodies": [
+    {
+      "id": "body_1",
+      "name": "Vật thể 1 (Alpha)",
+      "kind": "Planet",
+      "mass": 1.0,
+      "position": [-0.97000436, 0.24308753, 0.0],
+      "velocity": [0.466203685, 0.43236573, 0.0],
+      "radiusAu": 0.02,
+      "hasRings": false,
+      "textureKey": "earth",
+      "colorHex": "#38BDF8",
+      "visualRadius": 0.11
+    },
+    {
+      "id": "body_2",
+      "name": "Vật thể 2 (Beta)",
+      "kind": "Planet",
+      "mass": 1.0,
+      "position": [0.97000436, -0.24308753, 0.0],
+      "velocity": [0.466203685, 0.43236573, 0.0],
+      "radiusAu": 0.02,
+      "hasRings": false,
+      "textureKey": "venus",
+      "colorHex": "#FBBF24",
+      "visualRadius": 0.11
+    },
+    {
+      "id": "body_3",
+      "name": "Vật thể 3 (Gamma)",
+      "kind": "Planet",
+      "mass": 1.0,
+      "position": [0.0, 0.0, 0.0],
+      "velocity": [-0.93240737, -0.86473146, 0.0],
+      "radiusAu": 0.02,
+      "hasRings": false,
+      "textureKey": "mars",
+      "colorHex": "#FB7185",
+      "visualRadius": 0.11
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "displayName": "[02] 2-Vật thể Elip Kepler (e = 0.6)",
+  "category": "Nghiệm giải tích chuẩn",
+  "description": "Bài toán 2-vật thể quỹ đạo Elip tâm sai e=0.6, a=1 AU, chu kỳ T=1.0 yr.",
+  "defaultConfig": {
+    "integratorId": "RK4",
+    "forceCalcId": "DirectSum",
+    "stepSizeDt": 0.0005,
+    "softeningEps": 0.0,
+    "barnesHutTheta": 0.0,
+    "gravityG": 39.47841760435743,
+    "maxSteps": 4000,
+    "randomSeed": 20260409
+  },
+  "bodies": [
+    {
+      "id": "star_k",
+      "name": "Sao Trung tâm",
+      "kind": "Star",
+      "mass": 1.0,
+      "position": [-3.999996e-7, 0.0, 0.0],
+      "velocity": [0.0, -1.2566375641e-5, 0.0],
+      "luminositySolar": 1.0,
+      "colorHex": "#FDB813",
+      "visualRadius": 0.25
+    },
+    {
+      "id": "kepler_planet",
+      "name": "Hành tinh Elip (e=0.6)",
+      "kind": "Planet",
+      "mass": 1e-6,
+      "position": [0.3999996, 0.0, 0.0],
+      "velocity": [0.0, 12.566375641, 0.0],
+      "radiusAu": 4.2635e-5,
+      "hasRings": false,
+      "textureKey": "mars",
+      "colorHex": "#F87171",
+      "visualRadius": 0.09
+    }
+  ]
+}

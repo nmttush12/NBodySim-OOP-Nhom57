@@ -1,0 +1,16 @@
+{
+  "displayName": "[05] Cụm Thiên hà Plummer (N = 300, Seed)",
+  "category": "Stress Test & Barnes-Hut",
+  "description": "Cụm sao 3D gồm 300 thiên thể sinh tất định theo Seed=20260409, thể hiện rõ ưu thế O(N log N).",
+  "plummerCount": 300,
+  "defaultConfig": {
+    "integratorId": "VelocityVerlet",
+    "forceCalcId": "BarnesHut",
+    "stepSizeDt": 0.004,
+    "softeningEps": 0.12,
+    "barnesHutTheta": 0.55,
+    "gravityG": 39.47841760435743,
+    "maxSteps": 3000,
+    "randomSeed": 20260409
+  }
+}
