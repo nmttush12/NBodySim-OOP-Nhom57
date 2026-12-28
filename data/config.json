@@ -1,0 +1,13 @@
+{
+  "experimentName": "SolarSystem_Verlet_BH",
+  "integratorId": "VelocityVerlet",
+  "forceCalcId": "BarnesHut",
+  "stepSizeDt": 0.002,
+  "softeningEps": 0.0001,
+  "barnesHutTheta": 0.5,
+  "gravityG": 39.47841760435743,
+  "maxSteps": 10000,
+  "randomSeed": 20260409,
+  "presetPath": "data/presets/04_SolarSystem_9Bodies.json",
+  "exportPath": "outputs/simulation_result.csv"
+}
